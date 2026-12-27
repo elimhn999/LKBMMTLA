@@ -1,20 +1,28 @@
-THUC_DON_MAC_DINH = ["Phở", "Bún chả", "Cơm rang"]
+THUC_DON = ["Phở", "Bún chả", "Cơm rang"]
 
 
-def kiem_tra_ten_mon_con(
-    ten_mon: str, danh_sach_mon: list[str] | None = None
-) -> bool:
-    """Kiểm tra xem món ăn có nằm trong danh sách thực đơn hiện có hay không.
+def kiem_tra_ten_mon_con(ten_mon):
+    """Kiểm tra món có trong thực đơn không.
 
     Args:
-        ten_mon: Tên món ăn người dùng nhập (ví dụ: "Phở", "Bún chả", "Cơm rang").
-        danh_sach_mon: Danh sách món còn phục vụ. Nếu để None sẽ dùng thực đơn mặc định.
+        ten_mon: Tên món người dùng nhập.
 
     Returns:
-        bool: True nếu món có trong danh sách (không phân biệt hoa/thường và khoảng trắng thừa),
-            ngược lại trả về False.
+        bool: True nếu có món, False nếu không có.
     """
-    ds_mon = THUC_DON_MAC_DINH if danh_sach_mon is None else danh_sach_mon
-    ten_chuan = ten_mon.strip().lower()
-    ds_chuan = [mon.strip().lower() for mon in ds_mon]
-    return ten_chuan in ds_chuan
+    return ten_mon.lower() in [mon.lower() for mon in THUC_DON]
+
+
+def hien_thi_ket_qua(ten_mon, con_mon):
+    """In kết quả chọn món.
+
+    Args:
+        ten_mon: Tên món người dùng nhập.
+        con_mon: Kết quả từ hàm kiem_tra_ten_mon_con.
+
+    Returns:
+        str: Câu thông báo kết quả.
+    """
+    kq = f"Đã chọn: {ten_mon}" if con_mon else f"Không có món: {ten_mon}"
+    print(kq)
+    return kq
